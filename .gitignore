@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 本地密钥与检测报告（切勿提交）
+*.local.yaml
+warp_keys*.yaml
+warp_keys*.ini
+report*.json

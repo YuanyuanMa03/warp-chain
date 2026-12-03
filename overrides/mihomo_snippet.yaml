@@ -1,0 +1,36 @@
+# warp-chain · 通用 mihomo 配置片段（适用于 Clash Verge / mihomo 内核直配）
+# ★ 先运行 scripts/warp_register.py 生成密钥，替换下面所有 <...> 占位符
+
+proxies:
+  - name: "🪐 WARP-Chain"
+    type: wireguard
+    server: engage.cloudflareclient.com
+    port: 2408
+    ip: <ip>              # 例如 172.16.0.2
+    ipv6: <ipv6>
+    private-key: "<private-key>"
+    public-key: "<public-key>"   # 服务器 peer 公钥
+    reserved: "<reserved>"       # client_id 原样
+    udp: true
+    mtu: 1280
+    dialer-proxy: "节点选择"      # ★ 改成你机场的主选择组名（WARP 握手经它转发）
+
+proxy-groups:
+  - name: "🌐 Google-AI-出口"
+    type: select
+    proxies:
+      - "🪐 WARP-Chain"      # 默认：WARP 链式出口（干净地区）
+      # 以下按需列出你的节点（用于送中检测器逐一验证/手动兜底）
+      # - "🇺🇸 美国洛杉矶1号"
+      - DIRECT
+
+rules:
+  # 仅 Google AI 相关域名走 WARP 链，其余流量（含 YouTube 大带宽）不受影响
+  - DOMAIN-SUFFIX,googleapis.com,🌐 Google-AI-出口   # aicode / daily-cloudcode-pa / generativelanguage
+  - DOMAIN-SUFFIX,google.com,🌐 Google-AI-出口        # gemini.google.com / accounts(OAuth)
+  - DOMAIN-SUFFIX,antigravity.google,🌐 Google-AI-出口
+  - DOMAIN-SUFFIX,gstatic.com,🌐 Google-AI-出口
+  - DOMAIN-SUFFIX,googleusercontent.com,🌐 Google-AI-出口
+  - DOMAIN-SUFFIX,recaptcha.net,🌐 Google-AI-出口
+  - DOMAIN-SUFFIX,withgoogle.com,🌐 Google-AI-出口
+  # ↓ 你的原有规则保持在其后
