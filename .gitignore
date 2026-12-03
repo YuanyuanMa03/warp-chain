@@ -8,3 +8,6 @@ __pycache__/
 warp_keys*.yaml
 warp_keys*.ini
 report*.json
+
+# 本地即贴即用的覆写（含真实密钥，勿提交）
+*.local.js
